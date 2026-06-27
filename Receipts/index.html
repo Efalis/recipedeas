@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Meal Shelf</title>
+    <meta
+      name="description"
+      content="A one-page meal prep website for rice cooker, air fryer, and steam oven recipes with appliance shelf, daily calendar, and ingredient highlights."
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="backdrop backdrop-a" aria-hidden="true"></div>
+    <div class="backdrop backdrop-b" aria-hidden="true"></div>
+
+    <div class="page-shell">
+      <header class="hero panel">
+        <div class="hero-copy">
+          <p class="eyebrow">One-page meal prep system</p>
+          <h1>Cook from the appliances already on your shelf.</h1>
+          <p class="lead">
+            A focused recipe board for rice cooker, air fryer, and steam oven cooking, with a weekly calendar,
+            key ingredient callouts, and practical tidbits for every recipe.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#recipes">Browse recipes</a>
+            <a class="btn btn-secondary" href="#calendar">See this week</a>
+          </div>
+
+          <div class="palette-strip" aria-label="Theme palette">
+            <span class="palette-swatch palette-cream" aria-hidden="true"></span>
+            <span class="palette-swatch palette-green" aria-hidden="true"></span>
+            <span class="palette-swatch palette-slate" aria-hidden="true"></span>
+            <span class="palette-swatch palette-orange" aria-hidden="true"></span>
+          </div>
+
+          <div class="hero-stats" id="hero-stats"></div>
+          <div class="chip-row" id="hero-appliances"></div>
+        </div>
+
+        <aside class="spotlight-card" aria-live="polite">
+          <div class="spotlight-card__top">
+            <span class="label">Weekly spotlight</span>
+            <span class="status-pill" id="featured-status">Ready</span>
+          </div>
+
+          <div class="spotlight-visual" aria-hidden="true">
+            <img id="featured-photo" class="spotlight-photo" src="./assets/garlic-soy-salmon.png" alt="" />
+          </div>
+
+          <div class="spotlight-body">
+            <p class="mini-kicker" id="featured-appliance">Air Fryer</p>
+            <h2 id="featured-title">Garlic Soy Salmon</h2>
+            <p id="featured-summary">
+              Crispy edges, a glossy glaze, and a fast cook time make this a dependable weeknight anchor.
+            </p>
+
+            <div class="stats-grid" id="featured-stats"></div>
+
+            <div class="detail-block">
+              <p class="section-mini-title">Key ingredients</p>
+              <div class="chip-row" id="featured-ingredients"></div>
+            </div>
+
+            <div class="detail-block">
+              <p class="section-mini-title">Watch out for</p>
+              <div class="chip-row" id="featured-watchout"></div>
+            </div>
+
+            <p class="tidbit" id="featured-tidbit">
+              A thin glaze usually works better than a heavy sauce in the air fryer because it sets before the fish
+              overcooks.
+            </p>
+          </div>
+        </aside>
+      </header>
+
+      <section class="panel shelf-section" id="appliances">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">What's on the shelf</p>
+            <h2>Current appliances</h2>
+          </div>
+          <p class="section-note">
+            These cards show the kitchen tools the site is designed around, along with the best type of meal each one
+            handles.
+          </p>
+        </div>
+        <div class="shelf-grid" id="shelf-grid"></div>
+      </section>
+
+      <section class="content-grid">
+        <section class="panel recipe-library" id="recipes">
+          <div class="section-heading stacked">
+            <div>
+              <p class="eyebrow">Recipes</p>
+              <h2>Recipe gallery</h2>
+            </div>
+            <p class="section-note">
+              Use the filters to focus on one appliance, then open any card to see ingredients, steps, and storage
+              notes.
+            </p>
+          </div>
+
+          <div class="filters" id="filters" aria-label="Recipe filters"></div>
+          <div class="recipe-grid" id="recipe-grid"></div>
+        </section>
+
+        <aside class="panel detail-panel" aria-live="polite">
+          <div class="detail-head">
+            <div>
+              <p class="eyebrow">Recipe details</p>
+              <h2 id="detail-title"></h2>
+            </div>
+            <span class="status-pill" id="detail-appliance"></span>
+          </div>
+
+          <p class="detail-summary" id="detail-summary"></p>
+
+          <div class="detail-stats" id="detail-stats"></div>
+
+          <div class="detail-block">
+            <p class="section-mini-title">Key ingredients</p>
+            <div class="chip-row" id="detail-ingredients"></div>
+          </div>
+
+          <div class="detail-block">
+            <p class="section-mini-title">Watch out for</p>
+            <div class="chip-row" id="detail-watchout"></div>
+          </div>
+
+          <div class="detail-block">
+            <p class="section-mini-title">Ingredients to gather</p>
+            <ul class="ingredient-list" id="detail-gather"></ul>
+          </div>
+
+          <div class="detail-block">
+            <p class="section-mini-title">Steps</p>
+            <ol class="step-list" id="detail-steps"></ol>
+          </div>
+
+          <div class="detail-notes">
+            <article>
+              <p class="section-mini-title">Tidbit</p>
+              <p id="detail-tidbit"></p>
+            </article>
+            <article>
+              <p class="section-mini-title">Storage</p>
+              <p id="detail-storage"></p>
+            </article>
+            <article>
+              <p class="section-mini-title">Reheat</p>
+              <p id="detail-reheat"></p>
+            </article>
+          </div>
+        </aside>
+      </section>
+
+      <section class="panel calendar-section" id="calendar">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Daily recipe calendar</p>
+            <h2>This week's meals</h2>
+          </div>
+          <div class="calendar-legend" aria-label="Calendar legend">
+            <span class="chip" data-tone="gold">Rice Cooker</span>
+            <span class="chip" data-tone="clay">Air Fryer</span>
+            <span class="chip" data-tone="teal">Steam Oven</span>
+          </div>
+        </div>
+        <div class="calendar-grid" id="calendar-grid"></div>
+      </section>
+
+      <section class="panel extras-section" id="extras">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">What else can be added</p>
+            <h2>Good next features</h2>
+          </div>
+          <p class="section-note">
+            These are the most useful upgrades if you want the page to become a planning tool instead of just a
+            recipe board.
+          </p>
+        </div>
+        <div class="extras-grid" id="extras-grid"></div>
+      </section>
+
+      <footer class="footer-note">
+        Highlighted ingredients are the ones that matter most for flavor or texture. The weekly plan rotates between
+        all three appliances so the menu stays practical and varied.
+      </footer>
+    </div>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
